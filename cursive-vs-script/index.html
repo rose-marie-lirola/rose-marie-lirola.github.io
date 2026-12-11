@@ -253,6 +253,7 @@
     text-align: left; opacity: 0; visibility: hidden; pointer-events: none;
     transform: translate(calc(var(--tx) + var(--shift)), 8px);
     transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+    display: none;
   }
   .pop::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
   .pop::after { content: ""; position: absolute; top: -1px; left: 18px; width: 40px; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
@@ -392,12 +393,31 @@
     *, *::before, *::after { transition-duration: .01ms !important; }
     .member:hover .member-btn, .member.is-open .member-btn { transform: none; }
   }
+
+
+  /* Fiches : affichées seulement quand elles sont ouvertes, pour ne jamais élargir la page */
+  .member.is-open .pop, .member:has(:focus-visible) .pop { display: block; }
+  @media (hover: hover) { .member:hover .pop { display: block; } }
+  @starting-style {
+    .member.is-open .pop, .member:has(:focus-visible) .pop { opacity: 0; transform: translate(calc(var(--tx) + var(--shift)), 8px); }
+  }
+  @media (hover: hover) { @starting-style { .member:hover .pop { opacity: 0; transform: translate(calc(var(--tx) + var(--shift)), 8px); } } }
+
+  /* Boutons de retour vers le profil */
+  html[data-lang="fr"] .bk-en, html:not([data-lang="fr"]) .bk-fr { display: none; }
+  .back-top { align-self: flex-start; width: max-content; display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; padding: 7px 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 600; font-size: .95rem; text-decoration: none; }
+  .back-top:hover { border-color: var(--scr); color: var(--scr-ink); }
+  .back-float { position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 999; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 16px; font: 600 14px var(--font-body); text-decoration: none; box-shadow: var(--shadow); }
+  /* Stabilité horizontale sur téléphone : les fenêtres d'info cachées ne doivent pas élargir la page */
+  html, body { max-width: 100%; overflow-x: hidden; }
+  @supports (overflow: clip) { html, body { overflow-x: clip; } }
 </style>
 </head>
 <body>
-<a href="../" style="position:fixed;left:12px;bottom:12px;z-index:999;background:#fff;color:#131826;border:1px solid #d5dbe7;border-radius:999px;padding:6px 14px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgb(0 0 0/.12)">← Rose-Marie Lirola</a>
+<a class="back-float" href="../">← <span class="bk-fr">Retour au profil</span><span class="bk-en">Back to profile</span></a>
 
 <main class="page">
+  <a class="back-top" href="../">← <span class="bk-fr">Retour au profil</span><span class="bk-en">Back to profile</span></a>
 
   <header class="masthead">
     <div class="masthead-text">
@@ -848,7 +868,10 @@
   const place = (m) => {
     const pop = m.querySelector('.pop');
     pop.style.setProperty('--shift', '0px');
+    const wasShown = getComputedStyle(pop).display !== 'none';
+    if (!wasShown) pop.style.display = 'block';
     const r = pop.getBoundingClientRect();
+    if (!wasShown) pop.style.display = '';
     const vw = document.documentElement.clientWidth;
     let dx = 0;
     if (r.left < 16) dx = 16 - r.left;
