@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rose-Marie Lirola</title>
+<meta name="description" content="Rose-Marie Lirola – doctorante en neuropsychologie cognitive (Laboratoire CLLE, Toulouse) et orthophoniste. Écriture manuscrite, motricité, lettres cursives.">
+<style>
+  :root {
+    --ink: #1b2233;
+    --muted: #5b6375;
+    --line: #e3e6ec;
+    --bg: #fcfcfd;
+    --accent: #a01d3c;
+    --accent-soft: #fbeef1;
+    --max: 980px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  html[data-lang="fr"] .en, html[data-lang="en"] .fr { display: none !important; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Barre de navigation */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(6px);
+    border-top: 5px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+  nav {
+    max-width: var(--max); margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: flex-end; gap: 28px; flex-wrap: wrap;
+  }
+  nav a { color: var(--ink); font-size: 18px; }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+
+  .lang-toggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 4px 12px 4px 10px;
+    font: inherit; font-size: 15px; cursor: pointer;
+  }
+  .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .lang-toggle svg { width: 20px; height: 20px; }
+
+  main { max-width: var(--max); margin: 0 auto; padding: 48px 24px 64px; }
+
+  /* En-tête avec photo */
+  .intro { display: grid; grid-template-columns: 240px 1fr; gap: 36px; align-items: start; }
+  .photo {
+    width: 240px; height: 240px; border-radius: 6px; object-fit: cover;
+    border: 1px solid var(--line); background: var(--accent-soft);
+  }
+  .photo-fallback {
+    width: 240px; height: 240px; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--accent-soft); color: var(--accent);
+    display: none; align-items: center; justify-content: center;
+    font-size: 64px; font-weight: 600; letter-spacing: 2px;
+  }
+  h1 { font-size: 22px; margin: 0; }
+  .role { color: var(--muted); margin: 2px 0 6px; }
+  .mail { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 16px; }
+  .links { margin: 4px 0 18px; }
+  .links a + a::before { content: " · "; color: var(--ink); }
+  p { margin: 0 0 16px; }
+
+  h2 {
+    font-size: 24px; margin: 56px 0 18px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 { font-size: 18px; margin: 28px 0 10px; }
+
+  .news { list-style: none; padding: 0; margin: 0; }
+  .news li { margin-bottom: 8px; }
+  .news b { margin-right: 6px; }
+
+  /* Cartes de publications */
+  .pub {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 26px; margin-bottom: 18px;
+  }
+  .kind { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .pub h4 { font-size: 18px; margin: 4px 0 8px; line-height: 1.4; }
+  .ref { color: var(--muted); font-size: 15.5px; margin-bottom: 14px; overflow-wrap: anywhere; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 7px 16px; border-radius: 999px;
+    border: 1px solid var(--accent); font-size: 15px; font-weight: 600;
+  }
+  .btn:hover { background: var(--accent); color: #fff; text-decoration: none; }
+  .btn.main { background: var(--accent); color: #fff; }
+  .btn.main:hover { background: #7f1530; }
+
+  /* CV */
+  .cv { list-style: none; padding: 0; margin: 0; }
+  .cv li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  .cv .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cv .where { color: var(--muted); font-size: 15.5px; }
+
+  footer { max-width: var(--max); margin: 0 auto; padding: 24px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 720px) {
+    nav { justify-content: center; gap: 16px; }
+    nav a { font-size: 16px; }
+    .intro { grid-template-columns: 1fr; }
+    .photo, .photo-fallback { width: 180px; height: 180px; }
+    .cv li { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Navigation">
+    <a href="#accueil"><span class="fr">Accueil</span><span class="en">Home</span></a>
+    <a href="#recherche"><span class="fr">Recherche</span><span class="en">Research</span></a>
+    <a href="#publications">Publications</a>
+    <a href="#cv">CV</a>
+    <a href="#contact">Contact</a>
+    <button class="lang-toggle" id="langToggle" type="button" title="Passer en anglais / Switch to French">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+      </svg>
+      <span class="fr">EN</span><span class="en">FR</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ACCUEIL -->
+  <section class="intro" id="accueil">
+    <div>
+      <!-- Déposez votre photo sous le nom photo.jpg à côté de ce fichier -->
+      <img class="photo" src="photo.jpg" alt="Rose-Marie Lirola"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-fallback" aria-hidden="true">RML</div>
+    </div>
+    <div>
+      <h1>Rose-Marie Lirola</h1>
+      <div class="role">
+        <span class="fr">Doctorante en neuropsychologie cognitive · Orthophoniste</span>
+        <span class="en">PhD candidate in cognitive neuropsychology · Speech and language therapist</span>
+      </div>
+      <div class="mail">rose-marie.lirola@univ-tlse2.fr</div>
+      <div class="links">
+        <a href="https://orcid.org/0009-0007-1119-6757">ORCID</a><a href="https://www.linkedin.com/in/rose-marie-lirola/">LinkedIn</a><a href="https://theses.fr/s358596">theses.fr</a>
+      </div>
+
+      <p class="fr">
+        Je suis doctorante en neuropsychologie cognitive au <a href="https://clle.univ-tlse2.fr/">Laboratoire CLLE</a> (UMR 5263, Université Toulouse – Jean Jaurès), sous la co-direction de Jérémy Danna (CNRS, HDR) et Florence Bara (Pr., INSPÉ). Mes travaux portent sur le rôle de la motricité dans la perception et la production des lettres chez les enfants de CP, CE1 et CE2, ainsi que sur les modifications de l'écriture chez l'adulte.
+      </p>
+      <p class="fr">
+        J'utilise des tablettes graphiques qui permettent de recueillir les paramètres cinématiques, temporels et spatiaux de l'écriture : on peut ainsi analyser non seulement la trace finale visible sur le papier, mais aussi, de manière dynamique, tout le processus d'écriture de l'enfant et de l'adulte. Je suis également orthophoniste en libéral.
+      </p>
+      <p class="en">
+        I am a PhD candidate in cognitive neuropsychology at the <a href="https://clle.univ-tlse2.fr/">CLLE Laboratory</a> (UMR 5263, Université Toulouse – Jean Jaurès, France), co-supervised by Jérémy Danna (CNRS, HDR) and Florence Bara (Professor, INSPÉ). My research focuses on the role of motor skills in the perception and production of letters in French children in Grades 1 to 3 (CP, CE1 and CE2), and on how handwriting changes in adults.
+      </p>
+      <p class="en">
+        I use graphic tablets that record the kinematic, temporal and spatial parameters of handwriting. This makes it possible to analyse not only the final trace visible on the paper, but also, dynamically, the whole writing process in children and adults. I am also a speech and language therapist in private practice.
+      </p>
+    </div>
+  </section>
+
+  <!-- Animation du tracé : déposez le fichier sous le nom trace.gif à côté de ce fichier -->
+  <figure class="trace" style="margin:36px 0 0;text-align:center">
+    <img src="trace.gif" alt="Animation d'un tracé d'écriture enregistré sur tablette graphique / Animated handwriting trace recorded on a graphic tablet"
+         style="max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff"
+         onerror="this.parentElement.style.display='none'">
+    <figcaption style="color:var(--muted);font-size:14.5px;margin-top:8px">
+      <span class="fr">Ma propre écriture enregistrée sur tablette graphique (logiciel GraphAn ; Gilhodes et al., 2023).</span>
+      <span class="en">My own handwriting recorded on a graphic tablet (GraphAn software; Gilhodes et al., 2023).</span>
+    </figcaption>
+  </figure>
+
+  <p style="margin-top:28px">
+    <b class="fr">Parcours :</b><b class="en">Trajectory:</b>
+    <span class="fr">Certificat de capacité d'orthophonie, Faculté de médecine Paris 6 → orthophoniste à l'Hôpital Robert Debré (Paris) → orthophoniste en libéral → chargée d'enseignement en master, Sorbonne Université → Master 2 Sciences, Technologies, Santé, Sorbonne Université, avec un stage à l'École normale supérieure (Paris) → doctorat au Laboratoire CLLE (Toulouse).</span>
+    <span class="en">Certificate of Competence in Speech Therapy, Faculty of Medicine Paris 6 → speech and language therapist at Robert Debré Hospital (Paris) → speech and language therapist in private practice → Master's-level lecturer, Sorbonne Université → Master's degree in Sciences, Technologies, Health, Sorbonne Université, with an internship at the École normale supérieure (Paris) → PhD at the CLLE Laboratory (Toulouse).</span>
+  </p>
+
+  <h3 class="fr">Actualités</h3><h3 class="en">News</h3>
+  <ul class="news">
+    <li><b>[2026]</b>
+      <span class="fr">Article publié dans <i>Reading and Writing</i> : « Cursive vs. script: the impact of handwriting style on writing and reading performance in French adults ». <a href="cursive-vs-script/">Voir le résumé animé</a>.</span>
+      <span class="en">Paper published in <i>Reading and Writing</i>: “Cursive vs. script: the impact of handwriting style on writing and reading performance in French adults”. <a href="cursive-vs-script/">See the animated summary</a>.</span>
+    </li>
+    <li><b>[2027]</b>
+      <span class="fr">Communication orale au 16<sup>e</sup> COLDOC (Laboratoire MoDyCo, UMR 7114, CNRS / Université Paris Nanterre).</span>
+      <span class="en">Oral presentation at the 16th COLDOC conference (MoDyCo Laboratory, UMR 7114, CNRS / Université Paris Nanterre).</span>
+    </li>
+  </ul>
+
+  <!-- RECHERCHE -->
+  <h2 id="recherche"><span class="fr">Recherche</span><span class="en">Research</span></h2>
+  <p class="fr">
+    Ma thèse s'intéresse au rôle de la motricité dans la perception et la production des lettres chez l'enfant avec et sans trouble de la lecture et/ou de l'écriture. Un volet porte sur les enfants de CP, CE1 et CE2 (production des lettres minuscules cursives), un autre sur l'écriture des adultes ayant appris la cursive à l'école.
+  </p>
+  <p class="fr">
+    En clair, je cherche à mieux comprendre comment les enfants apprennent à écrire, comment ils perçoivent le mouvement de l'écriture, et comment a évolué cet apprentissage à l'âge adulte.
+  </p>
+  <p class="en">
+    My thesis examines the role of motor skills in the perception and production of letters in children with and without reading and/or writing disorders. One strand concerns children in Grades 1 to 3 (production of lowercase cursive letters); another concerns the handwriting of adults who learned cursive at school.
+  </p>
+  <p class="en">
+    Put simply, I want to better understand how children learn to write, how they perceive the movement of handwriting, and how this learning has evolved by adulthood.
+  </p>
+  <ul>
+    <li><span class="fr">Écriture manuscrite : cursive et script</span><span class="en">Handwriting: cursive and script</span></li>
+    <li><span class="fr">Paramètres cinématiques, temporels et spatiaux de l'écriture (tablettes graphiques)</span><span class="en">Kinematic, temporal and spatial parameters of handwriting (graphic tablets)</span></li>
+    <li><span class="fr">Apprentissage de l'écriture de l'enfant à l'adulte</span><span class="en">Learning to write, from childhood to adulthood</span></li>
+  </ul>
+
+  <!-- PUBLICATIONS -->
+  <h2 id="publications">Publications</h2>
+
+  <div class="pub">
+    <div class="kind"><span class="fr">Article scientifique</span><span class="en">Journal article</span></div>
+    <h4>Cursive vs. script: the impact of handwriting style on writing and reading performance in French adults</h4>
+    <div class="ref">Lirola, R.-M., Bara, F., Paubel, P.-V., Guillet, F., Frey, A., Gilhodes, J.-C., Velay, J.-L., &amp; Danna, J. (2026). Cursive vs. script: The impact of handwriting style on writing and reading performance in French adults. <i>Reading and Writing</i>. https://doi.org/10.1007/s11145-026-10886-2</div>
+    <div class="btns">
+      <a class="btn main" href="cursive-vs-script/"><span class="fr">Résumé animé</span><span class="en">Animated summary</span></a>
+      <a class="btn" href="https://www.researchgate.net/publication/412181868_Cursive_vs_script_the_impact_of_handwriting_style_on_writing_and_reading_performance_in_French_adults"><span class="fr">Lire sur ResearchGate ↗</span><span class="en">Read on ResearchGate ↗</span></a>
+      <a class="btn" href="https://doi.org/10.1007/s11145-026-10886-2">DOI ↗</a>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="kind"><span class="fr">Communication</span><span class="en">Conference presentation</span></div>
+    <h4>Styles d'écriture manuscrite chez l'adulte francophone : dimensions motrices et perceptuelles</h4>
+    <div class="ref">Lirola, R.-M. (2026). Styles d'écriture manuscrite chez l'adulte francophone : dimensions motrices et perceptuelles. <span class="fr">Communication orale, 16<sup>e</sup> édition du COLDOC 2026.</span><span class="en">Oral presentation, 16th COLDOC 2026.</span> <span class="fr">Laboratoire</span><span class="en">Laboratory</span> MoDyCo (UMR 7114, CNRS / Université Paris Nanterre).</div>
+    <div class="btns">
+      <a class="btn" href="https://coldoc2026.sciencesconf.org/browse?forward-action=index&amp;forward-controller=browse&amp;docid=748663&amp;lang=en"><span class="fr">Consulter la communication ↗</span><span class="en">View the presentation ↗</span></a>
+      <a class="btn" href="https://coldoc2026.sciencesconf.org/748663/document"><span class="fr">Document ↗</span><span class="en">Document ↗</span></a>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="kind"><span class="fr">Thèse</span><span class="en">PhD thesis</span></div>
+    <h4>Rôle de la motricité dans la perception et la production de lettres chez l'enfant avec et sans trouble de la lecture et/ou de l'écriture</h4>
+    <div class="ref">Lirola, R.-M. (<span class="fr">en préparation</span><span class="en">in preparation</span>). Rôle de la motricité dans la perception et la production de lettres chez l'enfant avec et sans trouble de la lecture et/ou de l'écriture [<span class="fr">Thèse de doctorat, Université de Toulouse</span><span class="en">Doctoral thesis, Université de Toulouse</span>]. <span class="fr">Sous la direction de</span><span class="en">Supervised by</span> F. Bara. theses.fr. https://theses.fr/s358596</div>
+    <div class="btns">
+      <a class="btn" href="https://theses.fr/s358596"><span class="fr">Consulter la thèse sur theses.fr ↗</span><span class="en">View the thesis on theses.fr ↗</span></a>
+    </div>
+  </div>
+
+  <!-- CV -->
+  <h2 id="cv">CV</h2>
+
+  <h3 class="fr">Expériences</h3><h3 class="en">Experience</h3>
+  <ul class="cv">
+    <li><span class="when">2022 – 2027</span>
+      <span><span class="fr">Doctorat en neuropsychologie cognitive</span><span class="en">PhD in cognitive neuropsychology</span><br>
+      <span class="where">Laboratoire CLLE, UMR 5263, Université Toulouse – Jean Jaurès · <span class="fr">co-direction J. Danna (CNRS, HDR) &amp; F. Bara (Pr., INSPÉ)</span><span class="en">co-supervised by J. Danna (CNRS, HDR) &amp; F. Bara (Professor, INSPÉ)</span></span></span></li>
+    <li><span class="when">2021</span>
+      <span><span class="fr">Stage de Master 2</span><span class="en">Master's internship</span><br>
+      <span class="where">École normale supérieure, Paris · <span class="fr">conception d'un test de vocabulaire sur tablette tactile, recueil de données sur le terrain, analyses statistiques</span><span class="en">design of a vocabulary test on a touchscreen tablet, field data collection, statistical analyses</span></span></span></li>
+    <li><span class="when"><span class="fr">2018 – aujourd'hui</span><span class="en">2018 – present</span></span>
+      <span><span class="fr">Chargée d'enseignement en master</span><span class="en">Master's-level lecturer</span><br>
+      <span class="where">Sorbonne Université · <span class="fr">UE 5.1.4 Intervention orthophonique dans le cadre des troubles du langage oral et de la communication nécessitant le recours à des aides spécifiques</span><span class="en">Course unit 5.1.4: speech therapy for oral language and communication disorders requiring specific aids</span></span></span></li>
+    <li><span class="when"><span class="fr">2005 – aujourd'hui</span><span class="en">2005 – present</span></span>
+      <span><span class="fr">Orthophoniste pédiatrique en libéral, gérante d'un cabinet paramédical</span><span class="en">Paediatric speech and language therapist in private practice, manager of a paramedical practice</span><br>
+      <span class="where"><span class="fr">Bilans orthophoniques psychométriques et prises en charge d'enfants présentant des troubles du neurodéveloppement</span><span class="en">Psychometric speech and language assessments and therapy for children with neurodevelopmental disorders</span></span></span></li>
+    <li><span class="when">2005 – 2008</span>
+      <span><span class="fr">Orthophoniste salariée</span><span class="en">Speech and language therapist (hospital)</span><br>
+      <span class="where"><span class="fr">Hôpital Robert Debré, Paris · centre de référence des troubles du langage et des apprentissages (2005–2006), service de pédopsychiatrie (2007–2008)</span><span class="en">Robert Debré Hospital, Paris · reference centre for language and learning disorders (2005–2006), child psychiatry department (2007–2008)</span></span></span></li>
+  </ul>
+
+  <h3 class="fr">Formation</h3><h3 class="en">Education</h3>
+  <ul class="cv">
+    <li><span class="when">2022 – 2027</span><span><span class="fr">Doctorat en neuropsychologie cognitive</span><span class="en">PhD in cognitive neuropsychology</span><br><span class="where">Université Toulouse – Jean Jaurès</span></span></li>
+    <li><span class="when">2019 – 2021</span><span><span class="fr">Master 2 Sciences, Technologies, Santé</span><span class="en">Master's degree in Sciences, Technologies, Health</span><br><span class="where">Sorbonne Université</span></span></li>
+    <li><span class="when">2001 – 2005</span><span><span class="fr">Certificat de capacité d'orthophonie</span><span class="en">Certificate of Competence in Speech Therapy</span><br><span class="where"><span class="fr">Faculté de médecine Paris 6</span><span class="en">Faculty of Medicine Paris 6</span></span></span></li>
+  </ul>
+
+  <!-- CONTACT -->
+  <h2 id="contact">Contact</h2>
+  <p>
+    <span class="fr">E-mail :</span><span class="en">Email:</span>
+    <a href="mailto:rose-marie.lirola@univ-tlse2.fr">rose-marie.lirola@univ-tlse2.fr</a><br>
+    <a href="https://www.linkedin.com/in/rose-marie-lirola/">LinkedIn</a> ·
+    <a href="https://orcid.org/0009-0007-1119-6757">ORCID</a>
+  </p>
+</main>
+
+<footer>© 2026 Rose-Marie Lirola</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('langToggle');
+    function setLang(lang) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+      btn.title = lang === 'fr' ? 'Read in English' : 'Lire en français';
+      try { localStorage.setItem('cvs-lang', lang); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('cvs-lang'); } catch (e) {}
+    if (saved === 'en' || saved === 'fr') setLang(saved); else setLang('fr');
+    btn.addEventListener('click', function () {
+      setLang(root.getAttribute('data-lang') === 'fr' ? 'en' : 'fr');
+    });
+  })();
+</script>
+</body>
+</html>
