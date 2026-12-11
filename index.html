@@ -107,6 +107,16 @@
   .cv .when { color: var(--muted); font-variant-numeric: tabular-nums; }
   .cv .where { color: var(--muted); font-size: 15.5px; }
 
+
+  /* Cartes science ouverte (style fiche OSF) */
+  .meta { font-size: 15px; border-collapse: collapse; margin: 4px 0 10px; }
+  .meta td { padding: 3px 18px 3px 0; vertical-align: top; }
+  .meta td:first-child { font-weight: 600; white-space: nowrap; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 2px 12px; border-radius: 999px; margin-bottom: 8px; }
+  .status.closed { background: #fdf3dc; color: #7a5300; }
+  .status.open { background: #e5f4ea; color: #1d6b3a; }
+  .status svg { width: 15px; height: 15px; }
+  .note { font-style: italic; color: var(--muted); font-size: 15.5px; margin: 0 0 14px; }
   footer { max-width: var(--max); margin: 0 auto; padding: 24px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 
   @media (max-width: 720px) {
@@ -177,9 +187,13 @@
     <img src="trace.gif" alt="Animation d'un tracé d'écriture enregistré sur tablette graphique / Animated handwriting trace recorded on a graphic tablet"
          style="max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff"
          onerror="this.parentElement.style.display='none'">
-    <figcaption style="color:var(--muted);font-size:14.5px;margin-top:8px">
-      <span class="fr">Ma propre écriture enregistrée sur tablette graphique (logiciel GraphAn ; Gilhodes et al., 2023).</span>
-      <span class="en">My own handwriting recorded on a graphic tablet (GraphAn software; Gilhodes et al., 2023).</span>
+    <figcaption style="color:var(--muted);font-size:14.5px;margin-top:8px;line-height:1.5">
+      <span class="fr">Écriture enregistrée sur tablette graphique. En noir, le tracé à l'encre ; en gris clair, les déplacements du stylo en l'air (levers).</span>
+      <span class="en">Handwriting recorded on a graphic tablet. In black, the ink trace; in light grey, the pen's movements in the air (pen lifts).</span>
+      <br><i style="font-size:12.5px">
+        <span class="fr">Tablette Wacom Intuos Pro Large (21 × 29,7 cm, fréquence d'échantillonnage 200 Hz) reliée à un ordinateur portable ; acquisition GraphAc, analyse GraphAn (Gilhodes et al., 2023).</span>
+        <span class="en">Wacom Intuos Pro Large tablet (21 × 29.7 cm, sampling rate 200 Hz) connected to a laptop; acquisition with GraphAc, analysis with GraphAn (Gilhodes et al., 2023).</span>
+      </i>
     </figcaption>
   </figure>
 
@@ -220,6 +234,37 @@
     <li><span class="fr">Paramètres cinématiques, temporels et spatiaux de l'écriture (tablettes graphiques)</span><span class="en">Kinematic, temporal and spatial parameters of handwriting (graphic tablets)</span></li>
     <li><span class="fr">Apprentissage de l'écriture de l'enfant à l'adulte</span><span class="en">Learning to write, from childhood to adulthood</span></li>
   </ul>
+
+
+  <h3 class="fr">Science ouverte</h3><h3 class="en">Open science</h3>
+
+  <div class="pub">
+    <div class="kind"><span class="fr">Pré-enregistrement · OSF</span><span class="en">Preregistration · OSF</span></div>
+    <span class="status closed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="fr">Sous embargo</span><span class="en">Under embargo</span></span>
+    <h4>The role of motor skills in the perception and production of lowercase cursive letters in French-speaking children in Grade 1 (CP), Grade 2 (CE1) and Grade 3 (CE2)</h4>
+    <table class="meta">
+      <tr><td><span class="fr">Modèle</span><span class="en">Template</span></td><td>OSF Preregistration</td></tr>
+      <tr><td><span class="fr">Registre</span><span class="en">Registry</span></td><td>OSF Registries</td></tr>
+      <tr><td><span class="fr">Enregistré le</span><span class="en">Registered</span></td><td><span class="fr">11 mai 2026</span><span class="en">May 11, 2026</span></td></tr>
+      <tr><td><span class="fr">Contributeurs</span><span class="en">Contributors</span></td><td>Rose-Marie Lirola, Florence Bara, Pierre-Vincent Paubel, Jérémy Danna</td></tr>
+    </table>
+    <p class="note fr">Mon premier pré-enregistrement : une expérience exigeante, qui m'a appris ce que signifie faire de la recherche dans les règles de l'art. Son contenu sera public à la levée de l'embargo.</p>
+    <p class="note en">My first preregistration: a demanding experience that taught me what it means to conduct research by the book. Its content will become public when the embargo ends.</p>
+  </div>
+
+  <div class="pub">
+    <div class="kind"><span class="fr">Réplication · OSF</span><span class="en">Replication · OSF</span></div>
+    <span class="status open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg><span class="fr">Projet public</span><span class="en">Public project</span></span>
+    <h4>Paris Replication Games 2025</h4>
+    <table class="meta">
+      <tr><td><span class="fr">Organisation</span><span class="en">Organiser</span></td><td>Institute for Replication</td></tr>
+      <tr><td><span class="fr">Date</span><span class="en">Date</span></td><td><span class="fr">Automne 2025, Paris</span><span class="en">Autumn 2025, Paris</span></td></tr>
+      <tr><td><span class="fr">Contributeurs</span><span class="en">Contributors</span></td><td>Charly Marie, Clement F. A. Andrieu, Rose-Marie Lirola, Marie Trouvé, Yujiang Sun</td></tr>
+    </table>
+    <div class="btns">
+      <a class="btn" href="https://osf.io/u9mdj/"><span class="fr">Voir sur OSF ↗</span><span class="en">View on OSF ↗</span></a>
+    </div>
+  </div>
 
   <!-- PUBLICATIONS -->
   <h2 id="publications">Publications</h2>
