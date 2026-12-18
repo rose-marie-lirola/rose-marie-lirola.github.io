@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rose-Marie Lirola</title>
 <meta name="description" content="Rose-Marie Lirola – doctorante en neuropsychologie cognitive (Laboratoire CLLE, Toulouse) et orthophoniste. Écriture manuscrite, motricité, lettres cursives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #1b2233;
@@ -60,6 +63,20 @@
   .photo {
     width: 240px; height: 240px; border-radius: 6px; object-fit: cover;
     border: 1px solid var(--line); background: var(--accent-soft);
+  }
+  .before-btn {
+    display: block; width: 240px; margin-top: 12px; padding: 7px 12px;
+    border: 1px solid var(--accent); border-radius: 999px; background: #fff; color: var(--accent);
+    font-family: "Dancing Script", "Segoe Script", cursive; font-weight: 700; font-size: 21px; line-height: 1.2; cursor: pointer;
+  }
+  .before-btn:hover { background: var(--accent); color: #fff; }
+  dialog.before { padding: 0; border: 0; border-radius: 10px; max-width: min(92vw, 960px); background: #fff; overflow: visible; }
+  dialog.before::backdrop { background: rgba(15, 18, 28, .72); }
+  dialog.before img { display: block; width: 100%; height: auto; max-height: 85vh; object-fit: contain; border-radius: 10px; }
+  dialog.before .close {
+    position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
   }
   .photo-fallback {
     width: 240px; height: 240px; border-radius: 6px; border: 1px solid var(--line);
@@ -124,6 +141,8 @@
     nav a { font-size: 16px; }
     .intro { grid-template-columns: 1fr; }
     .photo, .photo-fallback { width: 180px; height: 180px; }
+    .before-btn { width: 180px; font-size: 19px; }
+    dialog.before .close { top: 6px; right: 6px; }
     .cv li { grid-template-columns: 1fr; gap: 0; }
   }
 </style>
@@ -155,6 +174,7 @@
       <img class="photo" src="photo.jpg" alt="Rose-Marie Lirola"
            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
       <div class="photo-fallback" aria-hidden="true">RML</div>
+      <button class="before-btn" type="button" id="beforeBtn">Me… before IA</button>
     </div>
     <div>
       <h1>Rose-Marie Lirola</h1>
@@ -339,6 +359,11 @@
   </p>
 </main>
 
+<dialog class="before" id="beforeDlg" aria-label="Me… before IA">
+  <button class="close" type="button" id="beforeClose"><span aria-hidden="true">×</span><span class="fr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Fermer</span><span class="en" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Close</span></button>
+  <img src="photo-avant-ia.jpg" alt="Photo d'origine de Rose-Marie Lirola à son bureau, avec l'inscription « Me … before IA » / Original photo of Rose-Marie Lirola at her desk" loading="lazy">
+</dialog>
+
 <footer>© 2026 Rose-Marie Lirola ·
   <span class="fr">Site conçu par Rose-Marie Lirola avec l'aide de Claude (Anthropic)</span><span class="en">Website created by Rose-Marie Lirola with the help of Claude (Anthropic)</span>
 </footer>
@@ -359,6 +384,16 @@
     btn.addEventListener('click', function () {
       setLang(root.getAttribute('data-lang') === 'fr' ? 'en' : 'fr');
     });
+  })();
+
+  (function () {
+    var dlg = document.getElementById('beforeDlg');
+    var open = document.getElementById('beforeBtn');
+    var close = document.getElementById('beforeClose');
+    if (!dlg || !open) return;
+    open.addEventListener('click', function () { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
+    close.addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   })();
 </script>
 </body>
